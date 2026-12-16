@@ -12,22 +12,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           python-version: "3.11"
 
-      - name: Install isort and black
-        run: pip install isort black
-
       - name: Run isort
         run: |
-          isort --df --check-only \
+          uvx isort --df --check-only \
                $(test -e client/ && echo 'client/') \
                $(test -e server/ && echo 'server/')
 
       - name: Run black
         run: |
-          black --check --verbose --diff \
+          uvx black --check --verbose --diff \
                $(test -e client/ && echo 'client/') \
                $(test -e server/ && echo 'server/')
